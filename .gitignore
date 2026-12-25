@@ -1,0 +1,32 @@
+# Secrets GitHub par nahi jane chahiye
+.env
+.env.*
+!.env.example
+
+# Python ki local files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend ki local files
+node_modules/
+.next/
+out/
+coverage/
+
+# User documents aur local database GitHub par nahi jayenge
+data/uploads/
+data/chroma/
+*.db
+*.sqlite3
+
+# Logs aur editor files
+logs/
+*.log
+.idea/
+.DS_Store
+Thumbs.db
