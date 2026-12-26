@@ -1,0 +1,5 @@
+# FastAPI backend APIs banane ke liye use hoga.
+fastapi==0.168.5
+
+# Uvicorn FastAPI server ko chalane ke liye use hoga.
+uvicorn==0.58.0
