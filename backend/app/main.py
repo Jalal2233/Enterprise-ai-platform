@@ -1,12 +1,18 @@
 # FastAPI class import kar rahe hain taake backend application bana saken.
 from fastapi import FastAPI
 
+# Backend settings load karne wala function import kar rahe hain.
+from app.core.config import get_settings
 
-# Ye hamari main backend application hai.
-# Title aur version API documentation me nazar ayenge.
+
+# .env file se settings load aur validate kar rahe hain.
+settings = get_settings()
+
+
+# App ka naam aur version ab settings se ayenge, hardcode nahi honge.
 app = FastAPI(
-    title="Enterprise AI Platform API",
-    version="0.1.0",
+    title=settings.app_name,
+    version=settings.app_version,
 )
 
 
@@ -19,4 +25,6 @@ def health_check():
         "success": True,
         "service": "enterprise-ai-backend",
         "status": "ok",
+        "environment": settings.app_env,
+        "version": settings.app_version,
     }

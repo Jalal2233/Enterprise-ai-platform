@@ -3,3 +3,8 @@ fastapi==0.168.5
 
 # Uvicorn FastAPI server ko chalane ke liye use hoga.
 uvicorn==0.58.0
+
+
+
+# Pydantic Settings .env file se settings parhne aur validate karne ke liye use hoga.
+pydantic-settings==2.16.4
