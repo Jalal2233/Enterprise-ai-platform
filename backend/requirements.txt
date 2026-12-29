@@ -8,3 +8,9 @@ uvicorn==0.58.0
 
 # Pydantic Settings .env file se settings parhne aur validate karne ke liye use hoga.
 pydantic-settings==2.16.4
+
+# SQLAlchemy Python code ko database se connect karega.
+sqlalchemy==2.1.10
+
+# Alembic database structure ki changes ko migrations se manage karega.
+alembic==1.20.1
