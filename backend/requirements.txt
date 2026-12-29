@@ -14,3 +14,12 @@ sqlalchemy==2.1.10
 
 # Alembic database structure ki changes ko migrations se manage karega.
 alembic==1.20.1
+
+# Argon2 password ko secure hash me badalta hai.
+argon2-cffi==25.1.0
+
+# Email format check karne ke liye.
+email-validator==2.4.0
+
+# Login JWT token banane aur check karne ke liye.
+PyJWT==2.15.1
