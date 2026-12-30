@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.workspaces import router as workspaces_router
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.middleware import RequestContextMiddleware
@@ -42,6 +43,9 @@ register_error_handlers(app)
 
 # Register/login wali API connect karo.
 app.include_router(auth_router)
+
+# Workspace wali API connect karo.
+app.include_router(workspaces_router)
 
 
 @app.get("/health")
