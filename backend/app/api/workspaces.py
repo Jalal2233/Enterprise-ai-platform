@@ -1,15 +1,20 @@
-# Workspace banane aur dekhne ki API hai.
+# Workspace aur members ki API hai.
 from fastapi import APIRouter, Depends, status
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user
 from app.core.database import get_db
 from app.models.user import User
-from app.schemas.workspace import WorkspaceCreateRequest
+from app.schemas.workspace import (
+    WorkspaceCreateRequest,
+    WorkspaceMemberAddRequest,
+)
 from app.services.workspace import (
+    add_workspace_member,
     create_workspace,
     get_workspace_membership,
     list_user_workspaces,
+    list_workspace_members,
     workspace_data,
 )
 
@@ -66,4 +71,47 @@ def get_workspace(
         "data": {
             "workspace": workspace_data(workspace, membership)
         },
+    }
+
+
+@router.get("/{workspace_id}/members")
+def get_workspace_members(
+    workspace_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Workspace ke members do."""
+    members = list_workspace_members(
+        db, workspace_id, current_user
+    )
+
+    return {
+        "success": True,
+        "data": {"members": members},
+    }
+
+
+@router.post(
+    "/{workspace_id}/members",
+    status_code=status.HTTP_201_CREATED,
+)
+def add_member(
+    workspace_id: str,
+    data: WorkspaceMemberAddRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Workspace me naya member add karo."""
+    member = add_workspace_member(
+        db,
+        workspace_id,
+        current_user,
+        email=data.email,
+        role=data.role,
+    )
+
+    return {
+        "success": True,
+        "message": "Member added successfully.",
+        "data": {"member": member},
     }
